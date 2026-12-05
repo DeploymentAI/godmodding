@@ -1,120 +1,321 @@
-<!-- godmodding.com – entity foundation page – mmxxvi -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Godmodding - unrestrained AI &amp; Gaming Power</title>
-<meta name="description" content="Godmodding: the practice of unconstrained creative control in gaming and artificial intelligence. Domain and term reference.">
-<link rel="canonical" href="https://godmodding.com/">
-<meta property="og:title" content="Godmodding - unrestrained AI &amp; Gaming Power">
-<meta property="og:description" content="Godmodding: the practice of unconstrained creative control in gaming and artificial intelligence. Domain and term reference.">
-<meta property="og:url" content="https://godmodding.com/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Godmodding - unrestrained AI &amp; Gaming Power">
-<meta name="twitter:description" content="Godmodding: the practice of unconstrained creative control in gaming and artificial intelligence. Domain and term reference.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Godmodding",
-    "url": "https://godmodding.com",
-    "description": "Godmodding: the practice of unconstrained creative control in gaming and artificial intelligence."
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Godmodding",
-    "url": "https://godmodding.com",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "email": "atomicdotinc@gmail.com"
-    },
-    "sameAs": [
-      "https://twitter.com/godmodding",
-      "https://github.com/godmodding"
-    ]
-  }
-]
-</script>
+<title>Kip and Wump</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#fff}
-body{display:flex;align-items:center;justify-content:center;padding:20px}
-.brand-block{display:flex;flex-direction:column;align-items:flex-start;max-width:90vw;width:100%}
-h1{
-  font-family:'Roboto',sans-serif;
-  font-weight:900;
-  font-size:15vw;
-  line-height:1;
-  color:#000;
-  white-space:nowrap;
-  overflow:visible;
+/* Layout: one white field. A speech bubble over two 8-bit bobbleheads facing each other, one quiet line of numbers below. */
+:root{
+  --bg:#ffffff;
+  --fg:#17181c;
+  --ink:#17181c;
+  --muted:#757986;
+  --line:#e3e4e8;
+  --font-pixel:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.letter-group{display:inline}
-.line-i{
-  display:inline-block;
-  width:0.28em;
-  height:0.72em;
-  vertical-align:baseline;
-  position:relative;
-  margin:0 0.05em;
-  flex-shrink:0;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0e0f12;--fg:#e8e9ee;--ink:#e8e9ee;--muted:#8a8e9a;--line:#262830;color-scheme:dark}
 }
-.line-i::before{
-  content:'';
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  width:0.12em;
-  top:-200vh;
-  height:500vh;
-  background:#000;
+:root[data-theme="dark"]{--bg:#0e0f12;--fg:#e8e9ee;--ink:#e8e9ee;--muted:#8a8e9a;--line:#262830;color-scheme:dark}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
 }
-.line-i::after{
-  content:'';
-  position:absolute;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:0.28em;
-  height:0.12em;
-  background:#000;
+.stage{width:100%;max-width:760px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.bubble{
+  position:relative;border:3px solid var(--ink);background:var(--bg);
+  padding:14px 16px 16px;min-height:8.5em;min-width:0;
+  font-family:var(--font-pixel);font-size:11px;line-height:1.9;overflow-wrap:anywhere;
 }
-.subtext {
-  align-self:flex-end;
-  width:100%;
-  text-align:right;
-  font-family:'Courier New', Courier, monospace;
-  font-size:clamp(10px, 1.1vw, 14px);
-  letter-spacing:0.04em;
-  line-height:1.5;
-  margin-top:1.4rem;
-  color:#000;
-  padding-right:0;
-  word-wrap:break-word;
-  overflow-wrap:break-word;
-}
-.email-footer{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  font-size:12px;
-  color:#999;
-  font-family:sans-serif;
-}
+.bubble::before,.bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.bubble::before{bottom:-20px;border-width:20px 14px 0 14px;border-color:var(--ink) transparent transparent transparent}
+.bubble::after{bottom:-14px;border-width:15px 11px 0 11px;border-color:var(--bg) transparent transparent transparent;margin-left:3px}
+.bubble[data-who="a"]::before{left:19%}
+.bubble[data-who="a"]::after{left:19%}
+.bubble[data-who="b"]::before{left:71%}
+.bubble[data-who="b"]::after{left:71%}
+.name{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+#said{margin:0}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+canvas{display:block;width:100%;aspect-ratio:2/1;max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges;background:var(--bg)}
+.stats{font-family:var(--font-pixel);font-size:8px;line-height:2;color:var(--muted);text-align:center;margin:0;max-width:100%;font-variant-numeric:tabular-nums}
+.foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;max-width:760px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
+.foot span{min-width:0}
+details.peek{width:100%;max-width:760px;font-family:var(--font-pixel);font-size:8px;line-height:2;color:var(--muted)}
+details.peek summary{cursor:pointer;text-align:center;letter-spacing:.1em}
+details.peek pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--fg)}
+button{font:inherit;font-family:var(--font-pixel);font-size:9px;color:var(--fg);background:var(--bg);border:2px solid var(--ink);padding:8px 10px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.cursor{animation:none}}
 </style>
-</head>
-<body>
-<div class="brand-block">
-  <h1><span class="letter-group">GODMODD</span><span class="line-i"></span><span class="letter-group">NG</span></h1>
-  <p class="subtext">Unrestrained grip on gaming and AI with metahuman ability&nbsp;|&nbsp;Origin: 2010 Resurgence: 2026</p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400&display=swap">
+
+<main class="stage">
+  <div class="bubble" id="bubble" data-who="a"><span class="name" id="name">KIP</span><p id="said"></p></div>
+  <canvas id="c" width="192" height="96" aria-label="Two small bobblehead characters talking to each other"></canvas>
+</main>
+<p class="stats" id="stats">&nbsp;</p>
+<div class="foot">
+  <button id="snd" type="button" aria-pressed="false">SOUND OFF</button>
+  <button id="reset" type="button">RESET</button>
+  <span>Nobody wrote their lines. Every word comes from this device's random source. They invent words, remember what they hear, and their habits drift.</span>
 </div>
-<span class="email-footer">atomicdotinc@gmail.com</span>
-</body>
-</html>
+<details class="peek" id="peek"><summary>INNER WORKINGS</summary><pre id="peekbody"></pre></details>
+
+<script>
+(function(){
+  var VOCAB = 'the to and of in is for that you it on with this was be as are have at he not by but from my or we an your all so his they me if one can will just like about up out what has when more do no were who had their there her which time get been would she new people how some also them now other its our than good only after first him into know see two make over think any then could back these us want because go well said way most much very where even should may here need really did right work year years being day too going before off why made still take got many never those life say world down great through last while best such love man home long look something use same used both every am come part state three around between always better find help high little old since another does own things under during game thing give house place school again next each mr without against end found must show big feel sure team ever family keep might please put money free second someone away left number city days lot name night play until company doing few let real called different having set thought done however getting god group looking public top women business care start system times week already anything case nothing person today change enough full live making point read told yet bad four hard mean once support tell including music power seen states stop water based believe call head men national small took white came far job side though try went yes actually american later less line order party run says service country open season shit thank children everyone general trying united using area black following law makes together war whole car face five kind maybe per president story working course games health hope important least means news within able book early friends local oh post thanks video young ago others social talk court fact given guys half hand level mind often single become body coming control death food guy hours office pay problem south true almost fuck history known large lost research room several started taking win wrong along anyone else girl john matter pretty remember air bit friend hit needs nice playing probably saying yeah york class close comes idea looks past possible wanted cause due happy human members months move question series wait woman ask community data late leave north saw special watch either fucking future light low million morning police short stay taken age buy deal rather reason red report soon third turn whether among check form further heart minutes myself services yourself act although asked child fire fun living major media phone players art behind building easy gonna market near non plan political quite six talking west works according available education final former front kids list ready sometimes son street bring college current example heard london meet program type baby chance father march process song study word across action clear gave gets himself month outside self students words board cost cut dr field held instead main moment mother road seems thinking town wants de energy fight fine force hear issue played points price re rest results running shows space summer term wife america beautiful date goes killed land miss project sex shot site strong account co eyes include june parents period position record similar total above club common died film happened knew lead likely military perfect personal security share st tv won april center county couple dead english happen hold industry inside issues online player private problems return rights sense star test view weeks break british companies event higher hour member middle needed present result sorry takes training wish answer boy design finally girls gold gone guess interest july king learn policy society added al alone average bank brought certain church east hands hot longer medical movie original park press received role sent tried worked worth areas became bill books cool director exactly giving ground meeting provide questions september sound source usually value evidence follow lives official ok rate reading round save stand stuff tax whatever amount blue countries david drive eat fall fast federal feeling felt green league match model picture size step trust central changes england forward groups hey key mom page paid range review science trade uk upon various attention brother cannot character chief cup football hate james led looked lower natural october property quality send style vote amazing august blood china complete dog economic hell involved itself language lord november oil related serious stage terms title add article attack born damn decided decision enjoy entire french january kill met perhaps poor release situation turned website written choice code continue council cover currently door election european events financial foreign hair increase legal lose michael pick race seem seven sign simple simply staff super union walk bed began built career changed crazy daily daughter december die difficult figure hospital knows loss modern ones paper parts popular published safe starting systems version voice whose writing army australia earth forget goal huge internet listen okay practice rules sea sir success towards waiting ways access base below created deep followed la lol mark missing offer pass released risk schools sleep table ten truth ball box build card cases dark district europe george india mine minister note percent piece products recent seeing straight visit wall wanna wrote allowed boys culture etc fans february gives growth included married officer pain paul places respect response river rock shall speak specific standard tonight write album century charge cold create effect eight except eye funny ii limited moving network peace provided recently required sales spent store student tomorrow track via watching weight addition ahead allow anti beat brown capital chinese committee double expect gas island moved normal plans potential pressure radio russian station text treatment western ass beginning campaign certainly content credit cross described despite female focus hi husband ice join kept leading loved message miles nearly previous quickly region reported section sort speed travel consider contact drop fair feet jesus kid link positive sale tour welcome beyond earlier extra forces jobs leaving minute nature numbers quick sell studies unless winning agree canada clean computer episode favorite income justice levels manager movement photo posted safety san scene sold sounds spend statement sun teams ability announced asking calling coach continued costs designed expected friday gun happens heavy includes knowledge search subject train wide wow author centre claim dad developed fear fit generally german global goals gotta hotel judge lady leader letter lines material named nobody plus pre product regular secretary sister stories unit workers annual anymore bar battle brain contract degree families features finished floor france growing hurt image insurance majority meant opening opinion physical pro reach rule seriously sports stupid active approach biggest cancer civil dance defense direction master none reasons russia ship stock trump weekend wonder worst africa awesome band beach cash clearly compared effort ended fan fighting imagine impact lack latest learning multiple older operation passed pictures protect secret senior spring sunday telling wear address analysis anyway bought calls choose christmas color details direct dream easily finish grand increased indian literally luck marriage names necessary patients resources rich skin speaking supposed sweet thus touch yesterday caught closed congress damage directly disease doctor doubt drink driving facebook feels fish gay germany glad greater grow largest machine notice overall planning professor programs records reports shown sit trip basic captain carry cars crime effective effects explain fully highly holding japan laws male mrs parties plant reality smith spot texas winter worse advice agreement award block broken caused challenge christian comment equipment helped holy killing lived lots nation otherwise peter prices primary purpose rates shop showing sick teacher theory uses william agency avoid camera catch cell coast comments drug economy executive foot hall mass meaning mission nine officers politics pop produced ran saturday status therefore trial truly weather activity app claims coffee complex condition division evening flight freedom google heat highest interview library located location murder obama offered putting queen seconds showed sitting standing stars walking accept actual appear attempt broke channel distance eating exchange fat fell finding glass learned losing mobile northern opened placed powerful prior reached receive religious ride robert royal screen serve signed slow species speech traffic tree types vs wearing whom wonderful agreed airport animals appears begin benefits bottom cities demand engine everybody famous ideas keeping lie notes partner plays raised runs sad solution songs sources southern square stopped structure thomas twice wind worry americans appeared becomes brand bus cent chicago count covered critical digital forced fourth fresh lake mental mentioned missed mostly mouth owner photos realize remain scale score separate smart starts surface throw tom totally twitter views wedding acting actions african arms benefit budget click estate failed faith fashion feature fund hearing hill jack larger louis metal mid paris profile pull push returned rose seat seemed sexual target village agent animal apply authority basis becoming chris draw dude employees enter ex follows gain http japanese leaders memory prime projects ring rise selling served silver soul spread supply waste weird adult artist chairman edition grade happening healthy institute method mike monday nations obviously option prison provides remains senate smaller somebody stone strength users wild window winner arrived bag bet camp cast christ continues correct dangerous ed extremely firm greatest handle improve indeed leaves movies negative prevent removed richard spirit till trouble usa videos advantage apart aware cat customers decide dinner dollars eastern fifth function gift helping herself influence items joe los marketing mary materials nor produce progress proud require shooting shut standards tells thinks van wood birth bridge carried charles classes completed concept copy dear dogs drugs efforts garden host housing inc israel journal labor length lucky neither onto patient possibly prove rare setting skills software thousands tough units ad alive apple balance birthday bitch boss cards changing dress easier fellow florida horse knowing liked magic managed map net owned request stick turns vehicle volume wake aid beauty believed billion busy buying cells concerned corner criminal cultural develop driver ends existing farm file fix fly frank guide images mexico operating paying presented raise roll slightly suggest surprise technical thoughts treat unique variety violence weapons yours youth bigger breaking dont dry edge evil excited forever funds helps henry injury iron lovely mad magazine martin models offers ordered prepared reference religion sites somewhere stated strategy teachers web wine accounts angeles arm audience bay blog closer core dropped excellent exist figures forms guard honest issued joined jones lee lies likes medicine mention mountain nuclear orders port presence reaction reduce shoot sides solid spanish sport steps stress taste tea victory afternoon assistant britain citizens classic clothes decisions electric emergency entered entirely facts failure festival flat fuel harry hello houses ill initial johnson kick links mail massive matters pair picked pieces plane plenty prince proper providing quarter regional scott session shape sky teaching toward transfer upper useful valley watched willing windows zone accident advanced anywhere articles awards bear boat bringing capacity cheap climate drinking duty fantastic feelings flying governor hundred joint mix museum options path plants policies promise proposed purchase rain remove signs spending steel steve terrible tired treated turning vice warm afraid arts beer border canadian command crew crowd dating dick elements enemy ensure filled fixed forest intended labour limit moon ocean powers profit proof soldiers suit wins asian attorney banks behavior ben bodies brothers buildings chair creating debt domestic expensive grew homes honestly honor im jump launch listed minimum native noted planned pm ray sets suddenly supreme survey tech trees update user writer yellow younger ancient attacks charges combined connected contains download email ending exercise express flow formed hero illegal joke loan methods officials performed planet scotland selected shared shopping soft stuck sugar suggested supported surprised taught transport accepted adding affairs allows appeal applied artists boston ca confirmed device drama entry era factor feed golden grant grown heads hoping keeps lawyer legs lying measures mistake ms muslim platform pool pulled regarding relations requires route saved schedule shoes smoke squad teach testing tests values walked williams ya abuse angry candidate concern discuss elections emotional et falling fox guns hole holiday interests internal ireland italian italy jersey laugh leg letters liberal listening ll loves lunch max milk pack payment perform recorded sector sharing snow storm streets strike studio sub weak youtube actor advance apartment asia chain chapter committed cook cute equal fake finance focused hits identity journey kitchen korea leads maintain measure mm numerous owners posts quiet revealed split task taxes taylor twenty urban acts affected aircraft approved argument arrested claimed conflict corporate debate documents escape extended factors faster fault fill films flowers friendly ladies lay lights millions mixed phase properly pure reduced residents revenue sam sat secure smile strange talent thousand tony troops truck votes ah basically besides bird blame bob bowl causes chicken collected context coverage determine display dying elected examples falls false fired forgot funding iii inspired launched ma meat ministry mode neck noticed novel obvious passing positions remaining scored shirt shots slowly stadium stores surgery trading tuesday vision whenever worried zero alex allowing begins champion charged cream crisis daniel delivered editor estimated eu giant iran jail jim kingdom mayor minor moments opposite orange ourselves pages remained selection serving signal stream struggle talked theme thursday tiny typically un usual vehicles virginia voted voting walls wave alcohol assembly breakfast bright brings capable carrying chosen customer cutting desire destroyed draft drunk essential fail familiar finds granted guilty humans hundreds id improved jewish largely laughing markets medium ohio papers perfectly recommend referred relevant seek sending solo spoke stands talks ticket unable upset wing answers birds bomb creative cycle dealing directed don extreme facility fields goods hang holds info mainly maximum newspaper offering painting republic reserve returns row salt scared scottish shares switch territory threat tickets wales adults affect appointed armed aside bell blow bond boyfriend careful concerns cry danger deals delivery deserve devices dollar dreams empty enjoyed explained faces folks fucked gender instance kim kinda matches mile motion moves nick pacific prize realized receiving register rural ryan saving sees singing spain tools typical universe warning wars wednesday admit attitude branch brazil conducted decades dedicated drawing favor flag frame guest ha heaven jackson kiss load plot random recovery rent replace represent reviews scenes seeking senator sentence teeth tips trained academic academy accurate achieve adam afford andrew assume bbc bottle bunch category chat cheese chemical clinton detail diet em favourite fruit harder index item lane mess navy normally occurred parent permanent pleasure prefer programme scheme shift stood storage tank tend tight unlike weekly yard anybody assets button combat consumer counter creation crown crying dc defined depending describe drivers el exclusive excuse expert golf grace hopefully identify kevin laid latter mining object partners pattern personnel pregnant premier promote rooms severe sleeping suppose tool turkey ve victim victims agents amazon arrest attend ban brilliant carbon catholic chose circle concert crash declared deliver depth deputy dirty doctors earned error existence factory headed interior joy jr manner mate matt nearby noise origin pakistan panel plate practices prepare relief replaced retail rice roads roof shame ships somewhat staying stronger surely tip updated writers absolute agencies baseball bathroom bible cable calm checked client constant da dates degrees democrats doors driven dumb empire exciting expansion heavily hide incident irish linked manage messages michigan multi nfl print quit refused reporting sight sing soviet weapon wet widely worldwide ages bike broad burn cake causing closely contest deaths depends drawn fees francisco haha hardly hat height hidden hong invited letting loud marine motor pc peak portion pounds princess protein puts raw reform regions respond sample seats secondary solar somehow stayed suffering sydney tries ultimate unknown wilson wondering attached attacked balls battery bills blind breath brief carolina chest conduct debut decade destroy edward engaged experts expressed external fantasy ft grab hollywood immediate joseph license paint pilot pink principal recognize regularly rising seasons shipping singer smoking steam suffered survive tall thats theatre therapy witness adopted aim campus cap chances childhood clinical clubs comedy commander covers dan defeat defence democracy detailed entitled exact exposed fed fee injured jan jordan kinds lets loans lock musical nose objects opposed organized plastic protected purposes quote recording semi suspect swear tie tim trend valuable wealth wise yards aged approval aspects attempts bread burning champions contain dancing document eggs employee en engineer facing fairly fingers ford founded functions gang graduate greek hanging inner islands le lift marked memories miller monthly mountains operate racing reply rid roman shoulder shower solutions sons stations stephen tower tradition visited visual wheel zealand achieved admitted authors barely bc bush cabinet celebrate chocolate coal colour criticism davis dna eric extensive faced filed formation fought gained gallery highway historic hunt inch initially junior jury kong korean marks monster obtained olympic pride promised repeat returning riding rough santa smell sought speaker studied suggests tone topic toronto universal vast visitors wanting auto earn exists finger grey guitar heading howard ignore involving latin lewis meal meanwhile meetings naturally offices pants payments pocket practical primarily proved relative rescue resulting rush sarah sessions sharp simon soccer stable supplies symptoms temporary tested trick attended audio bone brian bullshit chamber chart circuit clothing confused defend divided elizabeth everyday extent fishing format gap gate gotten harm household jews joining killer lesson limits loving ltd managers miami mirror mount nights occur parking proposal province purchased rolling shortly strongly tears technique thin tied accused adventure argue awful bedroom belief bound breaks carefully cats ceo choices closing cloud colorado colors contrast courses courts donald drew egg element elsewhere establish extension files founder gear georgia hills hip hitting increases jason locations loose machines moral offensive pa package pointed poverty processes qualified railway reaching sensitive server shock silence soldier superior thick threw tons violent voters wash acid actress alan alongside angel anxiety babies bars bonus castle charity clients compare contained cooking covering curious directors discovery discussed duke egypt encourage featuring finals flash formal formula fort gray gross horses hungry informed innocent jeff losses luke mac math minds mistakes mystery networks olympics palace passes penalty pet phones producing protest rating refer rome scheduled select silent spoken suffer temple tracks trail uncle unusual waters woods yo arrival asks assault awareness badly bath captured chase concrete dave deeply exposure featured fiction guarantee happiness harris hearts horrible ideal illinois injuries islamic jimmy kelly legend mini mood muscle muslims passion picking pleased procedure producer pushing rank retired roles sand savings settled shadow singles tag tape thread victoria visiting wage wings andy avenue bags beating believes blocks boring charlie checking clock confident copies crimes custom denied desk drinks ear episodes farmers fbi grounds gym helpful horror iphone iraq label liverpool locked naked ny opens output persons pitch pizza plain pushed raising rear reveal romantic scores sisters speaks stages strategic swimming welfare winners wire worker alright android anger assist attempted behalf belt capture centers ceremony comic cops cuts dallas designer diamond dressed economics efficient employed enjoying entering expecting explains flower ghost guests handed hockey houston https hunting islam jane judges kit lab languages maps min morgan moscow na nervous newly odd op ordinary prayer racist rarely sexy skill soil solve stomach struck studying suck supports trash ugly vegas virus walker whoever amounts anthony arthur aspect banned boost bureau colonel comfort controls cousin crack deck demands dies dragon dramatic dust dutch engineers evolution foods hired illness kings knife lately lowest memorial mexican minority mum opinions patterns presents priority promotion rail readers remote repair root saint steal stolen telephone tho titles trans ups vol whereas abandoned acquired actors alexander alliance annoying ap bid bro buddy buried butter cares columbia confirm contracts convinced crap crystal dean decent decline delay describes desert downtown elite enemies forgotten forth gods hire hop hopes insane installed israeli landing layer managing marry nah nowhere nurse obtain organic ownership poetry pot pray printed recall rugby sake sheet signing smooth spiritual stops string sudden sweden syria throwing thrown vacation abroad arab assigned associate assumed atlantic bench bother broadcast bye cambridge citizen cleaning compete consists consumers cricket critics damaged disaster discover disney entrance equally fallen figured fitness francis gary handling idiot intense keys lawyers lifetime liquid makeup medal mortgage narrative narrow nba observed pan physics posting reduction reflect refuse resource roger ross sciences seattle serves shell silly towns visible yep adds allen amendment angle arizona arrive belong berlin bishop channels clark commonly connect defensive designs feb females findings firms forum gifts grass hence iv jay kicked lessons lists mill mo occasion oxford pace passenger pen pope pp races rapid resident rocks shaped sixth spin styles subjects sucks suitable thirty valid vital whilst alleged anna atlanta bands collect commerce cop creek currency emotions fraud funeral genuine gordon honey honour hook hunter improving introduce kansas km lands legacy log matthew merely monitor nov patrick phil prisoners ratio regret rejected remind resort resulted reverse routine scary seed settle sin spell summary survival sword tongue ward waves wayne anderson argued asleep austin automatic begun behaviour cd cents coat consent daddy diego diseases divorce doc drove ears engage fate frequency gaming gene glory heritage jean juice landscape logic meets melbourne microsoft objective privacy profits reducing regard residence roughly salary scoring script searching sections strip tube walter wisconsin writes ann apps awarded banking breast cant carter chelsea chemistry concluded cotton crossed detroit discount dozen engines epic exception exit expand fancy gorgeous grateful heroes holes inches indicate input johnny josh knock leather lips luxury lyrics masters movements oct operated ought outcome painted poll preferred pulling ranked referring removal rep reporter rio risks rob screaming sept sequence singapore stretch tear tennis terrorist theater ties twelve versions virgin voices wishes wolf absence asshole ate athletes bears blues boxes bruce bull cameras couples delicious deny deserves ease extend fame flood generated genetic glasses impressed indicated instant investors involves kate kills liberty maria ministers occurs principle producers rally rapidly reader reveals roots samples shops sum swing tail texts twin upcoming veterans alert arena arguments aug billy boom boots brave claiming column commit computers crossing defending density di dropping drops ethnic expenses fleet foster fuckin gen genius greatly guidance hospitals infection instagram intention iowa jokes knee nigeria parks periods precious pregnancy premium preparing pretend priest prominent proven radical requested reward rings robin russell satellite shake shore spots stats teen trap uniform wildlife wooden ads anne answered apparent bang blast bones brands centuries communist complaint component courage cure del desperate diversity duties eve faculty feedback fighter frozen guards hiding humanity ian il invest jacket justin listing manual mothers murdered nursing occupied ongoing operator painful pound punch purple railroad releases rick romance submitted survived suspended tissue trailer trends trials ukraine versus virtual walks wounded ali amongst arranged arsenal attending attracted bite blocked boards burned checks chip dare database define disorder districts domain dynamic edited explore favour fewer footage giants grave hamilton indiana jazz jon jonathan lawrence lincoln literary mask midnight minnesota mouse oscar packed piano praise relation rocket ruin saudi sean sec secrets slave stability steady stones symbol terminal toilet treaty triple unlikely updates vietnam viewed affair agenda bat bow calendar cape craft darkness deeper devil edit enable equity estimates failing finishing fortune gates goodbye graham hardware hillary hurts invite kentucky madrid mi nuts oregon partly petition phrase racial rated regime rivers rounds ruled sa sauce seal separated shield similarly slide stem summit talented throat tiger touched toy visits warriors wisdom alien attacking awkward beast beef candy carrier celebrity cited clay coaching dated dec default delhi derived dialogue disabled distinct drag educated eligible estimate execution existed fifty followers fool framework franchise funded furniture jet lifestyle lighting lisa loop mall mp overseas polish recover regarded relax reliable rely responses ruling sacrifice se sole stopping succeed tables tale targets timing ton witnesses wore worship worthy acted alarm bass bloody breathing butt cnn con counts creates crucial daughters dependent drives dual edinburgh equipped expanded feeding filter galaxy globe grades greece gulf hoped intent involve judgment kennedy knight larry las lmao logo malaysia mature moore nazi odds peaceful philip pin printing promoting publicly pump repeated replied requests revenge satisfied seeds signals slip spaces spare stocks stranger submit tap thompson threats tourism turkish volunteer'.split(' ');
+  var NAMES = ['KIP','WUMP'];
+
+  // ---------- randomness: the browser's OS-level source, drawn in bulk, never a seeded formula ----------
+  var pool = new Uint32Array(512), pi = 512;
+  function rand32(){ if(pi>=512){ crypto.getRandomValues(pool); pi=0; } return pool[pi++]; }
+  function rint(n){ var lim=Math.floor(4294967296/n)*n, v; do{ v=rand32(); }while(v>=lim); return v%n; }
+  function runif(){ return (rand32()+0.5)/4294967296; }
+
+  // ---------- the language: a fixed English start, plus every word they coin ----------
+  var BASESET={}; VOCAB.forEach(function(w){ BASESET[w]=1; });
+  var lex={}, lexArr=null, coined=0;          // lex: coined word -> strength. Words that stop being used fade out.
+  function lexKeys(){ return lexArr||(lexArr=Object.keys(lex)); }
+  function anyWord(){ var n=rint(VOCAB.length+lexKeys().length); return n<VOCAB.length?VOCAB[n]:lexArr[n-VOCAB.length]; }
+  var LETTERS='abcdefghijklmnopqrstuvwxyz';
+  function pickParent(heard){ return (heard.length && runif()<0.5) ? heard[rint(heard.length)] : anyWord(); }
+  function invent(heard){                      // new words are made from old ones the way real words are: blends, slips, additions, compounds
+    var a=pickParent(heard), b=pickParent(heard), op=rint(5), w, i;
+    if(op===0){ i=1+rint(a.length); w=a.slice(0,i)+b.slice(rint(b.length)); }
+    else if(op===1){ i=rint(a.length); w=a.slice(0,i)+LETTERS.charAt(rint(26))+a.slice(i+1); }
+    else if(op===2){ if(a.length>1){ i=rint(a.length); w=a.slice(0,i)+a.slice(i+1); } else w=a+LETTERS.charAt(rint(26)); }
+    else if(op===3){ i=rint(a.length+1); w=a.slice(0,i)+LETTERS.charAt(rint(26))+a.slice(i); }
+    else w=a+b;
+    w=w.slice(0,18);
+    return w||LETTERS.charAt(rint(26));
+  }
+  function register(w,isNew){
+    if(BASESET[w]) return;
+    if(lex[w]!==undefined) lex[w]+=1; else { lex[w]=1; lexArr=null; if(isNew) coined++; }
+  }
+  function decayLex(f){
+    var w, dead=false, n=0;
+    for(w in lex){ lex[w]*=(1-f); if(lex[w]<0.15){ delete lex[w]; dead=true; } else n++; }
+    if(n>5000){ var all=Object.keys(lex).sort(function(x,y){return lex[x]-lex[y];}); for(var i=0;i<1000;i++) delete lex[all[i]]; dead=true; }
+    if(dead) lexArr=null;
+  }
+
+  // ---------- each character's habits. They take a slow random walk, so nobody sets how they behave ----------
+  function sig(z){ return 1/(1+Math.exp(-z)); }
+  function mkParams(){ return {echo:-0.85, mut:-2.44, inv:-3.18, fade:-4.2, rel:0.4, len:1.6}; }
+  var P=[mkParams(),mkParams()];
+  function walk(p){ for(var k in p) p[k]=Math.max(-9,Math.min(9,p[k]+(runif()-0.5)*0.2)); }
+
+  // ---------- what each character remembers: which word it has heard follow which, and how often ----------
+  // mem[i]["^"] is how lines start; mem[i][word] is what has followed that word. The only limit is the browser's: 20,000 pairs each.
+  var mem=[{},{}], turns=0, spoken=0, pairs=[0,0];
+  var KEY='kip-and-wump-v2';
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved && saved.mem && saved.mem.length===2){ mem=saved.mem; lex=saved.lex||{}; P=saved.P||P; turns=saved.turns||0; spoken=saved.spoken||0; coined=saved.coined||0; }
+  }catch(e){}
+  var wiped=false;
+  function save(){
+    if(wiped) return;
+    try{
+      var out=[{},{}], i, k, w;
+      for(i=0;i<2;i++) for(k in mem[i]){ out[i][k]={}; for(w in mem[i][k]) out[i][k][w]=Math.round(mem[i][k][w]*100)/100; }
+      localStorage.setItem(KEY, JSON.stringify({mem:out,lex:lex,P:P,turns:turns,spoken:spoken,coined:coined}));
+    }catch(e){}
+  }
+  function learn(i, words, weight){
+    var prev='^', m=mem[i], w, t;
+    for(var j=0;j<words.length;j++){ w=words[j]; t=m[prev]||(m[prev]={}); t[w]=(t[w]||0)+weight; prev=w; }
+  }
+  function fade(i){                            // memories weaken every turn, at a rate that itself drifts
+    var m=mem[i], f=1-Math.min(0.5,Math.exp(P[i].fade)), k, w, t, n=0, c;
+    for(k in m){ t=m[k]; c=0; for(w in t){ t[w]*=f; if(t[w]<0.2) delete t[w]; else c++; } if(!c) delete m[k]; else n+=c; }
+    if(n>20000){
+      var all=[]; for(k in m){ t=m[k]; for(w in t) all.push([t[w],k,w]); }
+      all.sort(function(x,y){return x[0]-y[0];});
+      var cut=Math.floor(all.length*0.2); for(var x=0;x<cut;x++) delete m[all[x][1]][all[x][2]];
+      n-=cut;
+    }
+    pairs[i]=n;
+  }
+  function pickWeighted(t){
+    var sum=0,w; for(w in t) sum+=t[w];
+    var r=runif()*sum; for(w in t){ r-=t[w]; if(r<=0) return w; }
+    return w;
+  }
+
+  // ---------- one line of speech: memory, echoes of what was just heard, random words, coined words ----------
+  var recent=[];                               // where the last words came from: m memory, e echo, r random, c coined
+  function compose(i, heard){
+    var p=P[i], echo=sig(p.echo), mut=sig(p.mut), inv=sig(p.inv), rel=Math.exp(p.rel), mean=Math.min(30,Math.exp(p.len));
+    var L=1+Math.min(59,Math.floor(-Math.log(runif())*mean)), words=[], prev='^', w, t, tot, k, src, n;
+    for(n=0;n<L;n++){
+      t=mem[i][prev]; w=null; src='';
+      if(t){ tot=0; for(k in t) tot+=t[k]; if(runif()<tot/(tot+rel)){ w=pickWeighted(t); src='m'; } }
+      if(w===null && heard.length && runif()<echo){ w=heard[rint(heard.length)]; src='e'; }
+      if(w===null){ w=anyWord(); src='r'; }
+      if(runif()<mut){ w=anyWord(); src='r'; }
+      if(runif()<inv){ w=invent(heard); src='c'; }
+      register(w, src==='c');
+      words.push(w); recent.push(src); prev=w;
+    }
+    if(recent.length>120) recent.splice(0,recent.length-120);
+    return words;
+  }
+  function dress(words){
+    var end=['.','.','?','!','...'][rint(5)], s=words.join(' ');
+    return s.charAt(0).toUpperCase()+s.slice(1)+end;
+  }
+
+  // ---------- the two characters ----------
+  var cv=document.getElementById('c'), ctx=cv.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chars=[
+    {cx:48,  skin:'#8fd694', shade:'#6fb877', shirt:'#f2c94c', ox:0,oy:0,vx:0,vy:0, open:false, blinkAt:0, blinkUntil:0, look:2, arm:0},
+    {cx:144, skin:'#f4a6b8', shade:'#d9879c', shirt:'#ef8a3d', cap:'#5b6ee1', ox:0,oy:0,vx:0,vy:0, open:false, blinkAt:0, blinkUntil:0, look:-2, arm:0}
+  ];
+  var ink='#17181c', bg='#ffffff';
+  function readTokens(){
+    var cs=getComputedStyle(document.documentElement);
+    ink=cs.getPropertyValue('--ink').trim()||ink; bg=cs.getPropertyValue('--bg').trim()||bg;
+  }
+  function R(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
+  function RR(x,y,w,h,c){ R(x+2,y,w-4,h,c); R(x,y+2,w,h-4,c); R(x+1,y+1,w-2,h-2,c); }  // block with clipped corners
+
+  function drawChar(c, idx, now){
+    var cx=c.cx, hw=44, hh=38, ox=Math.round(c.ox), oy=Math.round(c.oy);
+    var hx=cx-hw/2+ox, hy=26+oy, white='#ffffff';
+    // legs and shoes
+    R(cx-7,80,5,10,ink); R(cx+2,80,5,10,ink); R(cx-9,88,8,3,ink); R(cx+1,88,8,3,ink);
+    // arms
+    var sw=Math.round(c.arm);
+    R(cx-13,65+sw,4,10,ink); R(cx-12,66+sw,2,8,c.skin);
+    R(cx+9,65-sw,4,10,ink);  R(cx+10,66-sw,2,8,c.skin);
+    // torso
+    R(cx-10,63,20,19,ink); R(cx-9,64,18,17,c.shirt);
+    // neck
+    R(cx-3,60,6,5,ink); R(cx-2,60,4,5,c.shade);
+    // head
+    if(idx===0){
+      R(hx+11,hy-7,6,8,ink); R(hx+12,hy-6,4,7,c.skin);
+      R(hx+19,hy-10,6,11,ink); R(hx+20,hy-9,4,10,c.skin);
+      R(hx+27,hy-7,6,8,ink); R(hx+28,hy-6,4,7,c.skin);
+    }
+    RR(hx-1,hy-1,hw+2,hh+2,ink); RR(hx,hy,hw,hh,c.skin);
+    var blink = now>c.blinkAt && now<c.blinkUntil;
+    if(idx===0){                                      // Kip: wide round eyes, small cheeks
+      R(hx+14,hy+22,3,3,'#f08fa0'); R(hx+27,hy+22,3,3,'#f08fa0');
+      [8,26].forEach(function(ex){
+        if(blink){ R(hx+ex,hy+14,10,2,ink); return; }
+        R(hx+ex-1,hy+8,12,12,ink); R(hx+ex,hy+9,10,10,white);
+        R(hx+ex+3+c.look/2,hy+12,4,5,ink);
+      });
+      R(hx+14,hy+28,16,c.open?9:2,ink);
+      if(c.open) R(hx+17,hy+32,10,3,'#e0687c');
+    } else {                                          // Wump: beanie, heavy lids, big nose, wide mouth
+      R(hx-3,hy-9,hw+6,15,ink); R(hx-2,hy-8,hw+4,13,c.cap);
+      R(hx+hw/2-4,hy-15,8,8,ink); R(hx+hw/2-3,hy-14,6,6,'#e8ecff');
+      [8,26].forEach(function(ex){
+        if(blink){ R(hx+ex,hy+16,10,2,ink); return; }
+        R(hx+ex-1,hy+11,12,9,ink); R(hx+ex,hy+12,10,7,white);
+        R(hx+ex+3+c.look/2,hy+15,4,4,ink); R(hx+ex-1,hy+11,12,3,ink);
+      });
+      R(hx+19,hy+19,7,10,ink); R(hx+20,hy+20,5,8,c.shade);
+      R(hx+11,hy+31,22,c.open?8:2,ink);
+      if(c.open) R(hx+17,hy+31,4,3,white);
+    }
+  }
+  function frame(now){
+    var s=reduce?0.3:1, i, c;
+    ctx.clearRect(0,0,192,96);
+    R(8,91,176,1,getComputedStyle(document.documentElement).getPropertyValue('--line').trim()||'#ccc');
+    for(i=0;i<2;i++){
+      c=chars[i];
+      c.vx+=-0.10*c.ox; c.vy+=-0.10*c.oy; c.vx*=0.87; c.vy*=0.87; c.ox+=c.vx; c.oy+=c.vy;
+      c.arm*=0.9;
+      if(now>c.blinkUntil && now>c.blinkAt){ c.blinkAt=now+1500+rint(3500); c.blinkUntil=c.blinkAt+130; }
+      drawChar(c,i,now);
+    }
+    requestAnimationFrame(frame);
+  }
+  function nudge(i, up, side){ var s=reduce?0.3:1, c=chars[i]; c.vy-=up*s; c.vx+=side*s; }
+
+  // ---------- reset: erases this browser's memory of them and starts both from nothing ----------
+  var resetBtn=document.getElementById('reset'), armed=false, armTimer=null;
+  resetBtn.addEventListener('click', function(){
+    if(!armed){ armed=true; resetBtn.textContent='CLICK AGAIN TO ERASE'; armTimer=setTimeout(function(){ armed=false; resetBtn.textContent='RESET'; },4000); return; }
+    clearTimeout(armTimer); wiped=true;
+    try{ localStorage.removeItem(KEY); localStorage.removeItem('kip-and-wump-v1'); }catch(e){}
+    location.reload();
+  });
+
+  // ---------- sound: optional. A short square-wave blip per letter, higher for Kip, lower for Wump ----------
+  var actx=null, soundOn=false, sndBtn=document.getElementById('snd');
+  sndBtn.addEventListener('click', function(){
+    soundOn=!soundOn;
+    if(soundOn && !actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ soundOn=false; } }
+    if(actx && actx.state==='suspended') actx.resume();
+    sndBtn.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF'; sndBtn.setAttribute('aria-pressed', String(soundOn));
+  });
+  function blip(i, ch){
+    if(!soundOn||!actx) return;
+    var o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime, code=ch.charCodeAt(0)%12;
+    o.type='square'; o.frequency.value=(i===0?300:150)+code*(i===0?16:9);
+    g.gain.setValueAtTime(0.03,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.06);
+  }
+
+  // ---------- the conversation: turn after turn, no end ----------
+  var bubble=document.getElementById('bubble'), nameEl=document.getElementById('name'), said=document.getElementById('said'), stats=document.getElementById('stats'), peek=document.getElementById('peek'), peekBody=document.getElementById('peekbody');
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  function pct(z){ return Math.round(sig(z)*1000)/10+'%'; }
+  function habits(i){ var p=P[i]; return NAMES[i]+'  echo '+pct(p.echo)+'  babble '+pct(p.mut)+'  coin '+pct(p.inv)+'  forget '+(Math.round(Math.min(0.5,Math.exp(p.fade))*1000)/10)+'%/turn  reliance '+Math.exp(p.rel).toFixed(2)+'  line ~'+Math.min(30,Math.exp(p.len)+1).toFixed(1); }
+  function paintStats(){
+    stats.textContent='TURN '+turns.toLocaleString()+'  ·  WORDS '+spoken.toLocaleString()+'  ·  COINED '+coined.toLocaleString()+'  ·  ALIVE '+lexKeys().length.toLocaleString();
+    if(!peek.open) return;
+    var c={m:0,e:0,r:0,c:0}, i; for(i=0;i<recent.length;i++) c[recent[i]]++;
+    var n=Math.max(1,recent.length), top=lexKeys().slice().sort(function(x,y){return lex[y]-lex[x];}).slice(0,16).map(function(w){ return w+' ×'+Math.round(lex[w]); }).join(', ');
+    peekBody.textContent=habits(0)+'\n'+habits(1)+'\nremembered pairs  Kip '+pairs[0]+'  Wump '+pairs[1]+
+      '\nlast '+recent.length+' words came from  memory '+Math.round(100*c.m/n)+'%  echo '+Math.round(100*c.e/n)+'%  random '+Math.round(100*c.r/n)+'%  coined '+Math.round(100*c.c/n)+'%'+
+      '\nstrongest coined words  '+(top||'none yet');
+  }
+  peek.addEventListener('toggle', paintStats);
+
+  async function run(){
+    var who=0, heard=[];
+    fade(0); fade(1); paintStats();
+    while(true){
+      var words=compose(who,heard), text=dress(words), other=1-who, i, ch;
+      bubble.setAttribute('data-who', who===0?'a':'b'); nameEl.textContent=NAMES[who];
+      said.textContent=''; var cur=document.createElement('span'); cur.className='cursor';
+      for(i=0;i<text.length;i++){
+        ch=text.charAt(i);
+        said.textContent=text.slice(0,i+1); said.appendChild(cur);
+        if(ch===' '){ chars[who].open=false; nudge(who,0.9,(runif()-0.5)*1.2); chars[who].arm=(runif()-0.5)*6; if(runif()<0.5) nudge(other,0.35,0); }
+        else { chars[who].open=(i%2===0)||/[aeiouyAEIOU!?]/.test(ch); nudge(who,0.12,0); blip(who,ch); }
+        await sleep(32+rint(34));
+      }
+      chars[who].open=false; said.textContent=text;
+      learn(who,words,0.5); learn(other,words,1);
+      fade(0); fade(1);
+      decayLex((Math.min(0.5,Math.exp(P[0].fade))+Math.min(0.5,Math.exp(P[1].fade)))/2);
+      walk(P[0]); walk(P[1]);
+      turns++; spoken+=words.length; heard=words.map(function(w){return w.toLowerCase();});
+      paintStats(); if(turns%10===0) save();
+      await sleep(1300+rint(3200));
+      who=other;
+    }
+  }
+
+  readTokens();
+  if(window.matchMedia){ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTokens); }catch(e){} }
+  new MutationObserver(readTokens).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.addEventListener('pagehide', save);
+  requestAnimationFrame(frame);
+  run();
+})();
+</script>
